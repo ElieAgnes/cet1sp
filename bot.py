@@ -41,7 +41,7 @@ class Bot(commands.Bot):
                     embed = discord.Embed()
                     embed.set_image(url='attachment://image.png')
 
-                    await channel.send(content="Envoyé par " + message.author.global_name, file=img, embed=embed)
+                    await channel.send(content="Envoyé par " + message.author.global_name + ":" + message.content, file=img, embed=embed)
                     await message.delete()
                     await message.channel.send(content="Proposition envoyée")
             elif 'https://' in message.content or 'http://' in message.content:
