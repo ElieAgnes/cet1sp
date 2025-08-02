@@ -42,8 +42,9 @@ class Bot(commands.Bot):
                     embed.set_image(url='attachment://image.png')
 
                     await channel.send(content="Envoyé par " + message.author.global_name + ":" + message.content, file=img, embed=embed)
-                    await message.delete()
                     await message.channel.send(content="Proposition envoyée")
+                
+                await message.delete()
             elif 'https://' in message.content or 'http://' in message.content:
                 await message.delete()
                 await message.channel.send(content="Pas de lien ici, si tu veux faire une proposition upload la/les image(s)")
