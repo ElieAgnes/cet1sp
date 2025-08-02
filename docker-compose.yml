@@ -1,0 +1,7 @@
+services:
+  bot_discord:
+    container_name: bot_discord-temp
+    build: .
+    volumes:
+      - .:/bot_discord
+    restart: unless-stopped
